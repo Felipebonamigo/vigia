@@ -1,0 +1,14 @@
+# Um endereço por linha: nome | URL | grupo
+# O grupo junta os sites que moram no MESMO servidor: se um falha e outro do
+# mesmo grupo responde, o servidor está de pé e o problema é daquele site.
+galeria         | https://galeriaatomo.com.br               | vps
+atomatiza       | https://atomatiza.com.br                  | vps
+atomatiza-dev   | https://dev.atomatiza.com.br              | vps
+padelizou       | https://padelizou.com.br                  | vps
+padelizou-dev   | https://dev.padelizou.com.br              | vps
+paralelo        | https://paraleloesporte.com.br            | vps
+paralelo-painel | https://painel.paraleloesporte.com.br     | vps
+gescritorio     | https://gescritorio.com.br                | vps
+megagramas      | https://megagramas.com.br                 | vps
+pokepanda       | https://pokepanda.com.br                  | vps
+bonamigo        | https://bonamigosystems.com.br            | vps

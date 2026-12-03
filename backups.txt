@@ -1,0 +1,4 @@
+# Rotas públicas de status do backup do banco (só datas e números).
+# Respondem 200 só com backup bom fora do servidor há menos de 30 horas.
+galeria   | https://galeriaatomo.com.br/api/healthz/backup
+atomatiza | https://atomatiza.com.br/api/healthz/backup

@@ -1,0 +1,24 @@
+# O GitHub DESLIGA os agendamentos de um repositório público que passa 60 dias
+# sem nenhuma alteração. Um vigia desligado não avisa nada — nem que foi
+# desligado. Este workflow registra, todo mês, um commit vazio.
+name: manter-vivo
+
+on:
+  schedule:
+    - cron: "17 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Mantém os agendamentos ligados ($(date -u +%Y-%m))"
+          git push

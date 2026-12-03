@@ -1,0 +1,42 @@
+# Olha de fora (da infraestrutura do GitHub) os sites e os backups. Quando uma
+# rodada AGENDADA falha, o GitHub manda e-mail sozinho para quem mexeu por
+# último no agendamento deste arquivo — sem serviço de monitoramento nenhum.
+#
+# Mora num repositório PÚBLICO de propósito: Actions em repositório público
+# não gasta a cota de 2.000 min/mês dos privados. O vigia antigo, dentro do
+# Atomatiza (privado), teve de ir para de 4 em 4 horas para economizar cota.
+#
+# Atenção: o GitHub atrasa ou descarta rodadas agendadas quando está
+# carregado. De 30 em 30 minutos, mesmo perdendo várias, sobra cobertura.
+# Nada aqui é segredo: só endereços públicos.
+name: vigia
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sites:
+    runs-on: ubuntu-latest
+    # Pior caso: 6 tentativas x 11 sites de até 60 s + 5 esperas de 60 s.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - name: Sites no ar?
+        run: scripts/sites.sh
+
+  backups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - name: Backups em dia?
+        run: scripts/backups.sh
